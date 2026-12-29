@@ -4,4 +4,7 @@ work/
 *.har
 .env*
 .dev.vars*
+!.dev.vars.example
 coverage/
+.serena/
+__pycache__/

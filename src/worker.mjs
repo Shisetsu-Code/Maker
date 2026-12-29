@@ -1,11 +1,14 @@
 import { handleDemoRequest } from './demo-api.mjs';
+import { handleSubmission } from './submissions.mjs';
+import { handleAdmin } from './admin.mjs';
 
 const SECURITY_HEADERS = {
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',
   'x-frame-options': 'SAMEORIGIN',
   'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
-  'cross-origin-opener-policy': 'same-origin'
+  'cross-origin-opener-policy': 'same-origin',
+  'strict-transport-security': 'max-age=31536000; includeSubDomains'
 };
 function withSecurityHeaders(response) {
   const secured = new Response(response.body, response);
@@ -31,6 +34,9 @@ async function route(request, env) {
         url.pathname = url.pathname.slice('/muestra'.length);
         return await env.ASSETS.fetch(new Request(url,request));
       }
+      if (url.pathname === '/api/disenos') return await handleSubmission(request, env);
+      const admin = await handleAdmin(request, env);
+      if (admin) return admin;
       return await handleDemoRequest(request) ?? await env.ASSETS.fetch(request);
     } catch {
       console.error(JSON.stringify({event:'demo-request-failed',path:new URL(request.url).pathname}));

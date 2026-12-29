@@ -9,7 +9,27 @@
     "binding": "ASSETS",
     "html_handling": "none",
     "not_found_handling": "none",
-    "run_worker_first": ["/", "/api/*", "/muestra/games-cartas/*"]
+    "run_worker_first": ["/", "/api/*", "/admin", "/admin/*", "/muestra/games-cartas/*"]
+  },
+  // Índice de diseños enviados. Wrangler crea la base en el primer deploy si no tiene database_id.
+  // Después de crearla: npx wrangler d1 migrations apply maker-disenos --remote
+  "d1_databases": [
+    { "binding": "DB", "database_name": "maker-disenos", "migrations_dir": "migrations" }
+  ],
+  // Diseños completos (con imágenes) en JSON: disenos/<id>.json. Privado: no tiene acceso público.
+  "r2_buckets": [
+    { "binding": "DISENOS", "bucket_name": "maker-disenos" }
+  ],
+  // Hasta 5 envíos por minuto por IP.
+  "ratelimits": [
+    { "name": "ENVIOS_LIMITE", "namespace_id": "4101", "simple": { "limit": 5, "period": 60 } }
+  ],
+  "vars": {
+    // Equipo y Application Audience (AUD) de Cloudflare Access que protegen /admin. Ver docs/ENVIOS.md.
+    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_AUD": "",
+    // Opcional: emails habilitados, separados por coma, además de la política de Access.
+    "ADMIN_EMAILS": ""
   },
   "observability": {
     "enabled": true,

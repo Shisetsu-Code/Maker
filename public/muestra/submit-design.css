@@ -1,0 +1,12 @@
+.design-submit{margin:14px 0;padding:14px;border:1px solid rgba(127,127,127,.35);border-radius:12px;display:grid;gap:8px}
+.design-submit h3{margin:0;font-size:16px}
+.design-submit p{margin:0;font-size:13px;opacity:.85}
+.design-submit form{display:grid;gap:8px}
+.design-submit label{display:grid;gap:4px;font-size:13px}
+.design-submit input,.design-submit textarea{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid rgba(127,127,127,.45);background:rgba(127,127,127,.08);color:inherit;width:100%;box-sizing:border-box}
+.design-submit textarea{resize:vertical}
+.design-submit button{font:inherit;font-weight:700;padding:10px 14px;border-radius:999px;border:0;cursor:pointer;background:#ff5500;color:#fff}
+.design-submit button:disabled{opacity:.6;cursor:progress}
+.design-submit-trap{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
+.design-submit-status[data-kind=ok]{color:#1f9d55;opacity:1}
+.design-submit-status[data-kind=error]{color:#e5484d;opacity:1}

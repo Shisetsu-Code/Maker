@@ -13,21 +13,28 @@ Personalizador de muestra con veinte plantillas, vista de lobby y panel, simulac
 - Portada Resort: título, descripción, botón e imagen.
 - Secciones Resort: portada, búsqueda/categorías, juegos y casino en vivo; mostrar, ocultar y ordenar.
 - Guardar/cargar ajustes JSON y restablecer los ajustes nuevos.
+- **Enviar diseño**: el cliente manda su diseño completo con sus datos de contacto y recibe una referencia.
 
-Las imágenes se comprimen localmente y los ajustes permanecen en el navegador. Los archivos de ajustes y de diseño incluyen las imágenes propias y las modificaciones de elementos. No se envían diseños ni imágenes a un servidor. Los juegos abren vistas locales de demostración; no hay apuestas reales.
+Las imágenes se comprimen localmente y los ajustes permanecen en el navegador hasta que el cliente toca **Enviar diseño**. Ese envío se valida otra vez en el servidor y se guarda en D1 y R2 privados. Los diseños recibidos se revisan en **`/admin`**, protegido con Cloudflare Access. Ver [Envío de diseños y panel](docs/ENVIOS.md). Los juegos abren vistas locales de demostración; no hay apuestas reales.
+
+Las plantillas se declaran en un registro único ([Registro de plantillas](docs/PLANTILLAS.md)) que comparten el editor, los scripts, el servidor y los tests.
 
 ## Ejecutar y verificar
 
 ```sh
 npm ci
 npm test
+copy .dev.vars.example .dev.vars
+npm run db:migrate:local
 npm run dev
 ```
 
-Abrir `http://127.0.0.1:8787`. Con el servidor activo, ejecutar `npm run test:runtime`. Para probar el recorrido con navegador, ver [Pruebas](docs/PRUEBAS.md).
+Abrir `http://127.0.0.1:8787` (editor) y `http://127.0.0.1:8787/admin` (diseños recibidos). Con el servidor activo, ejecutar `npm run test:runtime`. Para probar el recorrido con navegador, ver [Pruebas](docs/PRUEBAS.md).
 
 ## Documentación
 
+- [Envío de diseños y panel /admin](docs/ENVIOS.md)
+- [Registro de plantillas](docs/PLANTILLAS.md)
 - [Manual del editor](docs/USO.md)
 - [Edición visual de elementos](docs/EDICION-VISUAL.md)
 - [Arquitectura y mantenimiento](docs/ARQUITECTURA.md)

@@ -2,6 +2,7 @@ import {setupElementView} from './element-view.js';
 import {mountElementEditor} from './element-editor.js';
 import {DEFAULT_SETTINGS,normalizeSettings,designCSS} from './design-settings.mjs';
 import {applyContent,mountContentEditor} from './content-editor.js';
+import {mountSubmitDesign} from './submit-design.js';
 const STORAGE='rushybet:design-extras:v1';
 let settings={...DEFAULT_SETTINGS};try{settings=normalizeSettings(JSON.parse(localStorage.getItem(STORAGE)||'null'));}catch{}
 const host=document.getElementById('filas');
@@ -65,5 +66,7 @@ function setupEditor(){
   editor.querySelector('[data-json]').onchange=async event=>{const file=event.target.files?.[0];if(!file)return;try{if(file.size>24*1024*1024)throw Error('El archivo debe pesar menos de 24 MB.');const value=JSON.parse(await file.text());const data=value.ajustes||value;if(!data||typeof data!=='object'||!Object.keys(DEFAULT_SETTINGS).some(key=>Object.hasOwn(data,key)))throw Error('Ese archivo no contiene ajustes de diseño.');if(value.elementos||data.elementos)await visualUI.import(value.elementos||data.elementos);settings=normalizeSettings(data);save();}catch(error){message(error.message||'No pudimos cargar ese archivo.');}event.target.value='';};
   contentUI=mountContentEditor(editor,()=>settings.content,value=>{settings.content=value;save();},message);
   visualUI=mountElementEditor(editor);
+  const submitStyles=document.createElement('link');submitStyles.rel='stylesheet';submitStyles.href=new URL('submit-design.css',import.meta.url).href;document.head.append(submitStyles);
+  mountSubmitDesign(host,async()=>({ajustes:normalizeSettings(settings),elementos:await visualUI.export()}));
   window.__designExtras={estado:()=>({...settings,elementos:visualUI.state()})};paint();
 }
